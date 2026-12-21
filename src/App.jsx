@@ -10,6 +10,7 @@ function App() {
   const [urlResult, setUrlResult] = useState('');
   const [errorDisplay, setErrorDisplay] = useState('');
   const [songTitle, setSongTitle] = useState('');
+  const [artistName, setArtistName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [artworkUrl, setArtworkUrl] = useState('');
 
@@ -21,6 +22,8 @@ function App() {
       setErrorDisplay('That link doesn’t look right. Paste a valid YouTube video URL and try again.');
       setUrlResult('');
       setSongTitle('');
+      setArtistName('');
+      setArtworkUrl('');
       return;
     }
 
@@ -29,6 +32,7 @@ function App() {
     setErrorDisplay('');
     setUrlResult('');
     setSongTitle('');
+    setArtistName('');
 
     try {
       const response = await axios({
@@ -44,6 +48,15 @@ function App() {
       if (response.data.link) {
         setUrlResult(response.data.link);
         setSongTitle(response.data.title || 'Your audio file');
+        const artist = [
+          response.data.artist,
+          response.data.author,
+          response.data.author_name,
+          response.data.channel,
+          response.data.channelTitle,
+          response.data.uploader,
+        ].find((value) => typeof value === 'string' && value.trim());
+        setArtistName(artist ? artist.trim() : '');
       } else {
         setErrorDisplay('We couldn’t convert that video. Please check the link and try another.');
       }
@@ -94,19 +107,29 @@ function App() {
             </span>
           </div>
 
-          <div className="cover-art" role="img" aria-label="Minimal vinyl-inspired audio artwork">
-            <div className="vinyl-record">
-              <span className="vinyl-label" />
-              <span className="vinyl-center" />
-            </div>
+          <div className={`cover-art${artworkUrl ? ' has-video-artwork' : ''}`}>
+            {artworkUrl ? (
+              <img
+                className="video-artwork"
+                src={artworkUrl}
+                alt=""
+                onError={() => setArtworkUrl('')}
+              />
+            ) : null}
+            <div className="cover-scrim" />
             <div className="cover-copy">
-              <span>MAKE SPACE FOR</span>
+              <span>{isLoading ? 'VIDEO PREVIEW' : 'YOUR VIDEO'}</span>
               <h1>
-                YOUR NEXT
-                <br />
-                FAVORITE SOUND
+                {songTitle || (isLoading ? 'Finding your video…' : 'Your cover will appear here')}
               </h1>
-              <span className="cover-copy-bottom">A LITTLE MORE MUSIC, EVERYWHERE</span>
+              <p className="video-byline">
+                {artistName ||
+                  (isLoading
+                    ? 'Loading video details'
+                    : songTitle
+                      ? 'Artist or channel not provided'
+                      : 'Paste a link to get started')}
+              </p>
             </div>
           </div>
 

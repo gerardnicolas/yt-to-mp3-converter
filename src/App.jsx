@@ -112,7 +112,7 @@ function App() {
                   disabled={isLoading}
                 />
               </div>
-              <button className="convert-button" type="submit" disabled={isLoading || !inputUrl.trim()}>
+              <button className="convert-button" type="submit" disabled={isLoading}>
                 {isLoading ? (
                   <>
                     <span className="spinner" aria-hidden="true" />
@@ -138,7 +138,7 @@ function App() {
               </p>
             ) : (
               <p className="form-message input-hint" id="input-hint">
-                Supports standard YouTube video links
+                Supports standard YouTube links and Shorts
               </p>
             )}
           </form>

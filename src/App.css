@@ -294,6 +294,10 @@ a {
   stroke-width: 1.7;
 }
 
+.convert-button:not(:disabled) {
+  cursor: pointer;
+}
+
 .convert-button:not(:disabled):hover,
 .download-button:hover {
   transform: translateY(-1px);
@@ -301,9 +305,14 @@ a {
   box-shadow: 0 5px 20px rgba(201, 239, 101, 0.15);
 }
 
+.convert-button:not(:disabled):active,
+.download-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
 .convert-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.48;
+  cursor: wait;
+  opacity: 0.7;
 }
 
 .convert-button:focus-visible,

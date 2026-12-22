@@ -11,10 +11,6 @@ function Header() {
         </span>
         <span>Tube<span className="brand-accent">2</span>Audio</span>
       </a>
-      <span className="header-note">
-        <span className="header-note-dot" aria-hidden="true" />
-        AUDIO, MADE SIMPLE
-      </span>
     </header>
   );
 }

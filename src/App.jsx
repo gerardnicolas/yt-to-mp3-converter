@@ -96,17 +96,6 @@ function App() {
         </aside>
 
         <section className="listening-stage" aria-label="YouTube audio converter">
-          <div className="stage-topline">
-            <span className="eyebrow">
-              <span className="eyebrow-dot" aria-hidden="true" />
-              YOUR PERSONAL AUDIO STUDIO
-            </span>
-            <span className="stage-status">
-              <span className="stage-status-dot" aria-hidden="true" />
-              READY WHEN YOU ARE
-            </span>
-          </div>
-
           <div className={`cover-art${artworkUrl ? ' has-video-artwork' : ''}`}>
             {artworkUrl ? (
               <img
@@ -158,7 +147,7 @@ function App() {
                       setInputUrl(event.target.value);
                       if (errorDisplay) setErrorDisplay('');
                     }}
-                    placeholder="Drop your video link here"
+                    placeholder="Paste YouTube link"
                     autoComplete="url"
                     aria-invalid={Boolean(errorDisplay)}
                     aria-describedby={errorDisplay ? 'form-message' : 'input-hint'}

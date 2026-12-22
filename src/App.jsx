@@ -107,18 +107,10 @@ function App() {
             ) : null}
             <div className="cover-scrim" />
             <div className="cover-copy">
-              <span>{isLoading ? 'VIDEO PREVIEW' : 'YOUR VIDEO'}</span>
-              <h1>
+              <h1 title={songTitle || undefined} tabIndex={songTitle ? 0 : undefined}>
                 {songTitle || (isLoading ? 'Finding your video…' : 'Your cover will appear here')}
               </h1>
-              <p className="video-byline">
-                {artistName ||
-                  (isLoading
-                    ? 'Loading video details'
-                    : songTitle
-                      ? 'Artist or channel not provided'
-                      : 'Paste a link to get started')}
-              </p>
+              {artistName && <p className="video-byline">{artistName}</p>}
             </div>
           </div>
 

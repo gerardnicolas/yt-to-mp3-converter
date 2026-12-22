@@ -237,15 +237,6 @@ a {
   text-shadow: 0 2px 15px rgba(0, 0, 0, 0.38);
 }
 
-.cover-copy > span:first-child {
-  display: block;
-  margin-bottom: 9px;
-  color: rgba(245, 246, 248, 0.8);
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 2px;
-}
-
 .cover-copy h1 {
   display: -webkit-box;
   overflow: hidden;
@@ -256,6 +247,16 @@ a {
   font-weight: 500;
   letter-spacing: -0.8px;
   line-height: 1.12;
+}
+
+.cover-copy h1[title] {
+  cursor: help;
+}
+
+.cover-copy h1:focus-visible {
+  border-radius: 2px;
+  outline: 1px solid rgba(245, 246, 248, 0.8);
+  outline-offset: 4px;
 }
 
 .video-byline {
